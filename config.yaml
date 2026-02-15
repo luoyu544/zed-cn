@@ -1,0 +1,103 @@
+# Zed 中文本地化配置文件
+# Zed Chinese Localization Configuration
+
+# Zed 源码配置
+zed:
+  # Zed 官方仓库地址
+  repository: "https://github.com/zed-industries/zed.git"
+  # 本地源码目录
+  source_dir: "zed_source"
+  # 目标版本 (latest 或指定版本号如 "v0.165.2")
+  version: "latest"
+  # 分支
+  branch: "main"
+
+# 翻译配置
+translation:
+  # 源语言
+  source_lang: "en"
+  # 目标语言
+  target_lang: "zh-CN"
+  # 翻译文件目录
+  translations_dir: "translations"
+  # 主翻译文件
+  main_file: "zh-CN.json"
+  # 源字符串文件
+  strings_file: "strings.json"
+
+# 提取规则
+extraction:
+  # 要扫描的文件扩展名
+  file_extensions:
+    - ".rs"
+    - ".tsx"
+    - ".ts"
+    - ".js"
+    - ".json"
+  # 要排除的目录
+  exclude_dirs:
+    - "target"
+    - "node_modules"
+    - ".git"
+    - "extensions"
+    - "crates/collab"
+  # 要排除的文件模式
+  exclude_files:
+    - "**/test/**"
+    - "**/tests/**"
+    - "**/*_test.rs"
+    - "**/*.test.ts"
+  # 不需要翻译的字符串模式 (正则)
+  exclude_patterns:
+    # URL
+    - "^https?://.*"
+    # 文件路径
+    - "^[./].*\\.(rs|ts|tsx|js|json|md|txt)$"
+    # 代码标识符
+    - "^[a-z_]+$"
+    - "^[A-Z_]+$"
+    # 数字
+    - "^\\d+(\\.\\d+)?$"
+    # 单字符
+    - "^.$"
+    # 特殊格式
+    - "^#[a-fA-F0-9]{6}$"  # 颜色
+    - "^\\$\\w+$"          # 变量
+    - "^:\\w+$"            # CSS 伪类
+
+# 构建配置
+build:
+  # 输出目录
+  output_dir: "build"
+  # 发布目录
+  release_dir: "release"
+  # 编译目标
+  targets:
+    windows:
+      enabled: true
+      arch: "x86_64-pc-windows-msvc"
+    linux:
+      enabled: false
+      arch: "x86_64-unknown-linux-gnu"
+    macos:
+      enabled: false
+      arch: "x86_64-apple-darwin"
+
+# 安装包配置
+installer:
+  # 应用名称
+  app_name: "Zed CN"
+  # 发布者
+  publisher: "Zed CN Community"
+  # 安装目录名
+  install_dir: "Zed CN"
+  # 图标文件
+  icon: "installer/zed.ico"
+
+# 版本信息
+version:
+  major: 1
+  minor: 0
+  patch: 0
+  # 是否添加 Zed 版本后缀
+  include_zed_version: true

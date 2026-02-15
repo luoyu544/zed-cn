@@ -1,0 +1,25 @@
+# Zed CN 构建工具依赖
+
+# YAML 配置解析
+pyyaml>=6.0
+
+# HTTP 请求 (获取 Zed 版本信息)
+requests>=2.28.0
+
+# 正则表达式增强
+regex>=2023.0.0
+
+# 进度条显示
+tqdm>=4.65.0
+
+# 颜色输出
+colorama>=0.4.6
+
+# JSON 处理
+orjson>=3.9.0
+
+# Git 操作
+gitpython>=3.1.30
+
+# 版本比较
+packaging>=23.0
